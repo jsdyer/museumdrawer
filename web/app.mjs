@@ -60,7 +60,7 @@ function renderMap(records){
   const select=()=>{state.cell=cell.key;state.page=1;render();};rect.addEventListener('click',select);rect.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}});map.append(rect);
  }
  const centre=state.data.regions[state.region].centre;
- map.append(svg('circle',{cx:x(centre[0]),cy:y(centre[1]),r:3,fill:'#172e26'}),svg('text',{x:x(centre[0])+7,y:y(centre[1])-7},state.region==='langley'?'Langley':'Halifax'),svg('text',{x:570,y:20,'text-anchor':'end'},'N ↑'));
+ map.append(svg('circle',{cx:x(centre[0]),cy:y(centre[1]),r:3,fill:'#172e26'}),svg('text',{x:x(centre[0])+7,y:y(centre[1])-7},state.data.regions[state.region].name.split(',')[0]),svg('text',{x:570,y:20,'text-anchor':'end'},'N ↑'));
  const mappable=records.filter(r=>r.point).length;
  $('map-note').textContent=`${fmt(mappable)} mapped records in ${fmt(grid.length)} coarse cells; ${fmt(records.length-mappable)} omitted. Rust = historic, green = modern, olive = both. Larger squares contain more records.`;
  $('clear-cell').hidden=!state.cell;
@@ -97,13 +97,34 @@ function render(){
 }
 async function capture(file){
  const previous=state.snapshot;$('snapshot').disabled=true;$('load-status').hidden=false;$('load-status').textContent='Opening the selected capture…';
- try{const data=await readJSON(file);if(data.schema!==1||!Array.isArray(data.records)||!data.records.length)throw new Error('The capture is not valid.');state.data=data;state.snapshot=file;state.page=1;state.cell='';updateOptions();metadata();render();$('app').hidden=false;$('load-status').hidden=true;}
+ try{const data=await readJSON(file);if(data.schema!==1||!Array.isArray(data.records)||!data.records.length)throw new Error('The capture is not valid.');state.data=data;state.snapshot=file;regionButtons();state.page=1;state.cell='';updateOptions();metadata();render();$('app').hidden=false;$('load-status').hidden=true;}
  catch(error){$('load-status').textContent=error.message+' The previous capture is unchanged. Please reload to retry.';$('snapshot').value=previous;}
  finally{$('snapshot').disabled=false;}
 }
 function reset(){for(const id of filterIds){if($(id).type==='checkbox')$(id).checked=false;else $(id).value=id==='quality'?'any':'';}state.cell='';state.page=1;render();}
 for(const id of filterIds)$(id).addEventListener('input',()=>{state.page=1;render();});
-for(const button of document.querySelectorAll('[data-region]'))button.addEventListener('click',()=>{state.region=button.dataset.region;state.cell='';state.page=1;for(const b of document.querySelectorAll('[data-region]')){b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));}updateOptions();metadata();render();});
+function regionButtons(){
+ const tabs=document.querySelector('.region-tabs');
+ const ids=Object.keys(state.data.regions).sort((a,b)=>state.data.regions[a].centre[0]-state.data.regions[b].centre[0]);
+ if(!ids.includes(state.region))state.region=ids[0];
+ tabs.replaceChildren(...ids.map((id,i)=>{
+  const [city,province]=state.data.regions[id].name.split(', ');
+  const button=node('button',String(i+1).padStart(2,'0')+' ');
+  button.dataset.region=id;
+  button.append(node('strong',city),node('span',province));
+  button.classList.toggle('active',id===state.region);
+  button.setAttribute('aria-pressed',String(id===state.region));
+  button.addEventListener('click',()=>{
+   state.region=id;state.cell='';state.page=1;
+   for(const b of tabs.children){
+    b.classList.toggle('active',b===button);
+    b.setAttribute('aria-pressed',String(b===button));
+   }
+   updateOptions();metadata();render();
+  });
+  return button;
+ }));
+}
 $('snapshot').addEventListener('change',()=>capture($('snapshot').value));$('reset').addEventListener('click',reset);$('sort').addEventListener('change',()=>{state.page=1;renderCards(state.records);});
 $('previous').addEventListener('click',()=>{state.page--;renderCards(state.records);$('results-count').scrollIntoView({block:'nearest'});});$('next').addEventListener('click',()=>{state.page++;renderCards(state.records);$('results-count').scrollIntoView({block:'nearest'});});
 $('clear-cell').addEventListener('click',()=>{state.cell='';state.page=1;render();});$('close-detail').addEventListener('click',()=>$('detail').close());$('detail').addEventListener('click',event=>{if(event.target===$('detail'))$('detail').close();});

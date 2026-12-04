@@ -2,7 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import shutil, tempfile, threading
+import os, shutil, tempfile, threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -15,7 +15,7 @@ def main():
   server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=temporary));threading.Thread(target=server.serve_forever,daemon=True).start()
   try:
    with sync_playwright() as p:
-    browser=p.chromium.launch();page=browser.new_page(viewport={'width':1280,'height':1000});errors=[]
+    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN'));page=browser.new_page(viewport={'width':1280,'height':1000});errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(f'http://127.0.0.1:{server.server_port}/museumdrawer/');page.locator('#cards article').first.wait_for(timeout=60000)
     assert page.locator('#cards article').count()>0
@@ -28,7 +28,16 @@ def main():
     with page.expect_download() as download:page.locator('#export').click()
     assert download.value.suggested_filename.startswith('museumdrawer-halifax-')
     page.locator('#reset').click();page.locator('#map .mapcell').first.click();assert page.locator('#clear-cell').is_visible();page.locator('#clear-cell').click()
-    page.locator('#snapshot').select_option(index=2 if page.locator('#snapshot option').count()>2 else 1);page.locator('#load-status').wait_for(state='hidden',timeout=60000);assert page.locator('#cards article').count()>0
+    page.set_viewport_size({'width':360,'height':844})
+    for button in page.locator('[data-region]').all():
+     button.click()
+     city=button.locator('strong').inner_text()
+     assert city in page.locator('#map').text_content()
+     assert city in page.locator('#coverage-details').inner_text()
+     assert page.locator('#cards article').count()>0
+     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.set_viewport_size({'width':1280,'height':1000})
+    page.locator('#snapshot').select_option(index=page.locator('#snapshot option').count()-1);page.locator('#load-status').wait_for(state='hidden',timeout=60000);assert page.locator('#cards article').count()>0
     page.locator('[data-region="langley"]').click();page.locator('#reset').click();page.evaluate('window.scrollTo(0,0)');page.screenshot(path=str(screenshots/'desktop.png'),full_page=True)
     page.set_viewport_size({'width':390,'height':844})
     page.screenshot(path=str(screenshots/'mobile.png'),full_page=True)

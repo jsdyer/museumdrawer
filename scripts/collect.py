@@ -7,6 +7,10 @@ import hashlib, json, math, time, urllib.parse, urllib.request
 from archive import save, validate
 ROOT = Path(__file__).resolve().parents[1]
 REGIONS = {
+    'edmonton': {'name': 'Edmonton, Alberta', 'bounds': [-113.64,53.45,-113.36,53.63], 'centre': [-113.49,53.55]},
+    'winnipeg': {'name': 'Winnipeg, Manitoba', 'bounds': [-97.28,49.80,-97.00,49.98], 'centre': [-97.14,49.90]},
+    'toronto': {'name': 'Toronto, Ontario', 'bounds': [-79.53,43.57,-79.25,43.75], 'centre': [-79.38,43.65]},
+    'montreal': {'name': 'Montréal, Québec', 'bounds': [-73.71,45.43,-73.43,45.61], 'centre': [-73.57,45.50]},
     'langley': {'name': 'Langley, British Columbia', 'bounds': [-122.80, 49.02, -122.52, 49.20], 'centre': [-122.66, 49.10]},
     'halifax': {'name': 'Halifax, Nova Scotia', 'bounds': [-63.70, 44.56, -63.45, 44.74], 'centre': [-63.58, 44.65]},
 }
@@ -98,7 +102,7 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool: datasets = dict(pool.map(dataset_info, keys))
     payload={'schema':1,'captured_at':stamp,'source':'GBIF public Occurrence Search API','regions':REGIONS,'cohorts':cohorts,'datasets':datasets,'records':records,
       'coordinate_policy':'Source coordinates are rounded to a 0.02 degree grid (roughly 1–2 km). Records marked informationWithheld or dataGeneralizations have no cached or mapped coordinates. No verbatim locality or original GPS is retained.',
-      'coverage':'Two fixed local bounding boxes, restricted to Canada and public coordinates. Historic: preserved specimens dated 1700–1999, split into 1700–1899, 1900–1949 and 1950–1999 bands. Modern: all record types dated 2000 through collection year, split into 2000–2009, 2010–2019 and 2020 onward bands. Up to 300 records per time band (900 per region/era), in API default order. Unused band capacity is not reassigned.',
+      'coverage':'Six fixed local bounding boxes, restricted to Canada and public coordinates. Historic: preserved specimens dated 1700–1999, split into 1700–1899, 1900–1949 and 1950–1999 bands. Modern: all record types dated 2000 through collection year, split into 2000–2009, 2010–2019 and 2020 onward bands. Up to 300 records per time band (900 per region/era), in API default order. Unused band capacity is not reassigned.',
       'sources':[{'title':'GBIF Occurrence API','url':'https://techdocs.gbif.org/en/openapi/v1/occurrence'}, {'title':'GBIF issues and flags','url':'https://techdocs.gbif.org/en/data-use/occurrence-issues-and-flags'},{'title':'GBIF data terms and licences','url':'https://www.gbif.org/terms'}]}
     validate(payload); save(payload,ROOT)
 if __name__=='__main__':main()

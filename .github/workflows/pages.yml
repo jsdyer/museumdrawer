@@ -44,6 +44,10 @@ jobs:
         run: |
           collect=false
           if [ "$REF" = refs/heads/main ] && { [ "$EVENT" = schedule ] || { [ "$EVENT" = workflow_dispatch ] && [ "$REFRESH" = true ]; } || [ ! -f data/current.json ]; }; then collect=true; fi
+          if [ "$REF" = refs/heads/main ] && [ "$EVENT" = push ] && [ -f data/current.json ]; then
+            changed=$(PYTHONPATH=scripts python3 -c 'import json, collect; print(json.load(open("data/current.json"))["regions"] != collect.REGIONS)')
+            if [ "$changed" = True ]; then collect=true; fi
+          fi
           echo "collect=$collect" >> "$GITHUB_OUTPUT"
       - name: Collect a fresh GBIF capture
         if: steps.mode.outputs.collect == 'true' 

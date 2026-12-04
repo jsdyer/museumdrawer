@@ -1,9 +1,9 @@
 # Museum Drawer
 
-A static, accessible cabinet of real GBIF occurrence records around Langley, British Columbia and Halifax, Nova Scotia. Historic preserved specimens sit beside modern records, with enough provenance to examine how collecting and digitization shape the view.
+A static, accessible cabinet of real GBIF occurrence records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax. Historic preserved specimens sit beside modern records, with enough provenance to examine how collecting and digitization shape the view.
 
 <!-- coolcode:guide -->
-Choose Langley or Halifax, then compare historic preserved specimens (1700–1999) with modern records (2000 onward). Up to 300 records per time band are retained; these capped API-order samples are not representative surveys. Filter by taxon, source, licence or coordinate quality, inspect an attributed record card, and export the selection. The coarse map and decade chart show only the selected capture’s retained records, not every GBIF match or a population trend.
+Choose Langley, Edmonton, Winnipeg, Toronto, Montréal or Halifax, then compare historic preserved specimens (1700–1999) with modern records (2000 onward). Up to 300 records per time band are retained; these capped API-order samples are not representative surveys. Filter by taxon, source, licence or coordinate quality, inspect an attributed record card, and export the selection. The coarse map and decade chart show only the selected capture’s retained records, not every GBIF match or a population trend.
 <!-- /coolcode:guide -->
 
 ## What is included
@@ -12,12 +12,16 @@ Choose Langley or Halifax, then compare historic preserved specimens (1700–199
 | --- | --- | --- |
 | Langley | 49.02–49.20° N | 122.80–122.52° W |
 | Halifax | 44.56–44.74° N | 63.70–63.45° W |
+| Edmonton | 53.45–53.63° N | 113.64–113.36° W |
+| Winnipeg | 49.80–49.98° N | 97.28–97.00° W |
+| Toronto | 43.57–43.75° N | 79.53–79.25° W |
+| Montréal | 45.43–45.61° N | 73.71–73.43° W |
 
-The rectangular query areas match Mushroom Calendar and are not municipal boundaries. `country=CA` and `hasCoordinate=true` limit records to Canada and public interpreted coordinates. No credentials are required. Queries cover all kingdoms.
+Earlier captures retain their original regions. Each rectangle covers part of a city and its surroundings. `country=CA` and `hasCoordinate=true` limit records to Canada and public interpreted coordinates. No credentials are required. Queries cover all kingdoms.
 
 - Historic means `basisOfRecord=PRESERVED_SPECIMEN`, year 1700–1999. Three time bands: 1700–1899, 1900–1949, 1950–1999.
 - Modern means any basis of record from 2000 through the collection year. Three time bands: 2000–2009, 2010–2019, 2020 through collection year.
-- Each time band requests at most three pages of 100 records in GBIF’s default order. Maximum 900 retained records per region/era, 3,600 total. Unused capacity is not redistributed. This prevents a large recent dataset from entirely excluding older eras, but **does not make the sample representative**.
+- Each time band requests at most three pages of 100 records in GBIF’s default order. Maximum 900 retained records per region/era, 10,800 total for six regions. Unused capacity is not redistributed. This prevents a large recent dataset from entirely excluding older eras, but **does not make the sample representative**.
 - Each cohort has a separate full-query count and each time band retains its count, query URL, fetched-page URLs, stable-count flag, completeness flag and duplicate count. Counts can change while pages are collected. Duplicate GBIF IDs are removed; records may still represent duplicate underlying observations in different datasets.
 - The official baseline uses the time bands above. Unpublished development captures are excluded; future scheduled captures retain this documented collection method. A method change must be identified explicitly and must not be interpreted as ecological or source-record change.
 
@@ -41,7 +45,7 @@ Software is MIT licensed; this does not relicense GBIF-mediated data. Reuse the 
 
 Every successful collection produces an immutable `data/snapshots/<UTC timestamp>-<sha256 prefix>.json`, even if records repeat. `data/history.json` carries SHA-256 checksums and dates. The build validates all retained captures and checksums and confirms that the current capture is archived. Snapshots contain normalized public fields, not full raw API responses. `data/index.json` is a small freshness/coverage endpoint for the hub. The archive selector opens the retained JSON captures locally. Git also preserves every committed snapshot; neither collector nor build deletes old captures.
 
-Refresh is scheduled monthly on the 5th at **09:43 UTC**. A manual workflow run can request refresh. The first main-branch build also collects automatically if no saved dataset exists. Collection and validation must succeed before current data changes are committed and a deployment proceeds; failure preserves the last successful deployment. GitHub may suspend schedules on inactive public repositories after 60 days. Older source records may disappear, be corrected or shift API position; capture differences are not ecological change.
+Refresh is scheduled monthly on the 5th at **09:43 UTC**. A manual workflow run can request refresh. Main-branch pushes also collect when the saved dataset is missing or the configured regions change. Collection and validation must succeed before current data changes are committed and a deployment proceeds; failure preserves the last successful deployment. GitHub may suspend schedules on inactive public repositories after 60 days. Older source records may disappear, be corrected or shift API position; capture differences are not ecological change.
 
 ## Privacy
 

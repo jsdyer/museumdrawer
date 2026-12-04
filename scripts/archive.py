@@ -11,7 +11,11 @@ def validate(data):
     if not isinstance(rows,list) or not rows: raise ValueError('Empty snapshot')
     ids = [r.get('id') for r in rows]
     if len(ids)!=len(set(ids)) or not all(isinstance(i,str) and i.isdigit() for i in ids): raise ValueError('Duplicate or invalid GBIF IDs')
-    if len(data.get('cohorts',[]))!=4: raise ValueError('Four source cohorts required')
+    # Older captures have fewer regions. Require both eras for each listed region.
+    expected = {(region, era) for region in data['regions'] for era in ('historic', 'modern')}
+    actual = [(c['region'], c['era']) for c in data.get('cohorts', [])]
+    if set(actual) != expected or len(actual) != len(expected):
+        raise ValueError('Expected one historic and one modern cohort per region')
     for c in data['cohorts']:
         actual=sum(r['region']==c['region'] and r['era']==c['era'] for r in rows)
         if actual != c['loaded'] or not 0 < actual <= 900 or c['matched'] < actual: raise ValueError('Invalid coverage counts')

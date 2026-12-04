@@ -1,13 +1,14 @@
 {
   "id": "museumdrawer",
   "title": "Museum Drawer",
-  "description": "Open a local cabinet of historic specimens and modern biodiversity records around Langley and Halifax.",
+  "description": "Open a local cabinet of historic specimens and modern biodiversity records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax.",
   "category": "places",
   "tags": [
     "biodiversity",
     "GBIF",
     "museum",
     "Langley",
+    "Edmonton", "Alberta", "Winnipeg", "Manitoba", "Toronto", "Ontario", "Montréal", "Québec",
     "Halifax"
   ],
   "icon": "library-big",
@@ -17,7 +18,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Dated GBIF samples compare historic preserved specimens with modern biodiversity records around Langley and Halifax; source totals, licences and sampling limits stay visible.",
+    "detail": "Dated GBIF samples compare historic preserved specimens with modern biodiversity records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax; source totals, licences and sampling limits stay visible.",
     "cadence": "Monthly"
   }
 }

@@ -32,6 +32,9 @@ class ArchiveTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):cls.data=json.loads((ROOT/'data/current.json').read_text())
  def test_real_capture_schema_and_no_sensitive_fields(self):validate(self.data)
+ def test_pairs_required_in_each_saved_region(self):
+  data=copy.deepcopy(self.data);data['cohorts'][0]=data['cohorts'][1]
+  with self.assertRaisesRegex(ValueError,'per region'):validate(data)
  def test_duplicate_id_rejected(self):
   data=copy.deepcopy(self.data);data['records'].append(data['records'][0])
   with self.assertRaisesRegex(ValueError,'Duplicate'):validate(data)
