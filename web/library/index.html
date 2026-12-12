@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193e37">
+  <title>Nature library · Museum Drawer · CoolCode</title>
+  <meta name="description" content="Search the Biodiversity Heritage Library catalogue by subject, title, author and year. Follow scientific names from Canadian specimen records to digitized pages.">
+  <link rel="canonical" href="https://coolcode.ca/museumdrawer/library/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./library.css">
+  {{VISIT_COUNTER}}
+  <script type="module" src="./library.mjs"></script>
+</head>
+<body data-tool="museumdrawer">
+  <a class="skip" href="#search">Skip to search</a>
+  <header class="topbar"><a class="brand" href="https://coolcode.ca/">COOLCODE <span>/ FIELD COLLECTIONS</span></a><nav><a href="https://coolcode.ca/fossilneighbours/">Fossil Neighbours ↗</a><a href="#methods">About the records</a></nav></header>
+  <nav class="drawer-tabs" aria-label="Museum Drawer"><a href="../">Local specimens</a><a href="./" aria-current="page">Nature library</a></nav>
+  <main>
+    <p class="eyebrow">MUSEUM DRAWER &nbsp; / &nbsp; BIODIVERSITY HERITAGE LIBRARY</p>
+    <h1>Nature library</h1>
+    <p class="intro" id="scope">Discover natural history books, journals and field guides.</p>
+    <noscript>Enable JavaScript to search or <a href="https://www.biodiversitylibrary.org/">browse the library directly</a>.</noscript>
+    <section id="search">
+      <div class="switch">
+        <button aria-pressed="true" type="button" id="catalogue">Search titles</button>
+        <button aria-pressed="false" type="button" id="mentions">Find species on pages</button>
+      </div>
+      <form id="books">
+        <label>Title, author or subject<input type="search" id="query" maxlength="120" placeholder="Try birds Canada" aria-describedby="hint"></label>
+        <label>From year<input type="number" min="1000" max="9999" id="from" placeholder="Any"></label>
+        <label>To year<input type="number" min="1000" max="9999" id="to" placeholder="Any"></label>
+        <button>Search</button>
+        <div class="sample"><span id="hint">All words must match. Use at least two letters per word.</span> <button type="button" data-word="birds Canada">Birds of Canada</button> <button type="button" data-word="Audubon">Audubon</button> <button type="button" data-word="Orchids">Orchids</button> <button type="reset">Clear</button></div>
+      </form>
+      <form hidden id="species">
+        <label>Scientific name<input type="search" id="name" list="suggestions" placeholder="Genus species" maxlength="100" required></label>
+        <datalist id="suggestions"></datalist>
+        <button>Find pages</button>
+        <p id="examples" class="sample"></p>
+      </form>
+    </section>
+    <section id="matches" aria-labelledby="count">
+      <div class="summary">
+        <h2 id="count" role="status">Opening the catalogue…</h2>
+        <label>Sort by<select id="order"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></label>
+      </div>
+      <p id="note"></p>
+      <div id="results"></div>
+      <nav class="pagination" aria-label="Search results" hidden><button id="prev" class="secondary">← Previous</button><span id="range"></span><button id="next" class="secondary">Next →</button></nav>
+    </section>
+    <section id="methods">
+      <h2>Reading the records</h2>
+      <p id="source"></p>
+      <p>Each catalogue result is a publication, sometimes with many volumes. Choose a title to check dates and read available scans at the <a href="https://www.biodiversitylibrary.org/">Biodiversity Heritage Library</a> (BHL). Year filters skip titles without a single four-digit year. An empty search browses every title.</p>
+      <p>BHL identifies scientific names in digitized text. Each month Museum Drawer looks up a selection from the local specimen records. Other names can be searched at BHL. Check the original page for recognition errors, changing names and context. A mention alone cannot show that a species lived near a collection site.</p>
+      <p>Search runs in your browser. The address bar and browser history include your filters. This site requests numbered catalogue files. Following a BHL name link sends that name to BHL.</p>
+      <p>Source metadata from <a href="https://about.biodiversitylibrary.org/tools-and-services/developer-and-data-tools/">BHL</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Check individual rights statements before reusing scans. <a href="https://about.biodiversitylibrary.org/terms-of-use/">BHL terms</a>.</p>
+    </section>
+  </main>
+  <footer><a href="https://coolcode.ca/">← CoolCode</a><span>Public records. Careful questions.</span><a href="https://github.com/jsdyer/museumdrawer">Source code</a>{{ISSUE_LINK}}</footer>
+</body>
+</html>

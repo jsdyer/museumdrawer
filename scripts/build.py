@@ -77,6 +77,14 @@ def build(root=ROOT):
         (stage / ".nojekyll").touch()
         from archive import assemble
         assemble(root, stage)
+        if (stage/'library/index.html').exists():
+            import bhl_catalogue
+            library = stage / 'library/index.html'
+            content = library.read_text(encoding='utf-8')
+            for placeholder, markup in reporting.items():
+                content = content.replace(placeholder, markup if on_coolcode else '')
+            library.write_text(content, encoding='utf-8')
+            bhl_catalogue.assemble(root, stage)
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)

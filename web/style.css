@@ -11,3 +11,7 @@
  .region-tabs strong{font-size:20px}
  .region-tabs span{display:none}
 }
+
+.drawer-tabs{max-width:1400px;margin:auto;padding:0 5%;display:flex;gap:26px;font-size:14px;font-weight:650}
+.drawer-tabs a{padding:14px 0 10px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent}
+.drawer-tabs a:hover,.drawer-tabs a[aria-current]{color:var(--ink);border-color:var(--green)}

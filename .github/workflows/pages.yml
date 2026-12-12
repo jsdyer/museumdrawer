@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       refresh:
-        description: Collect a fresh bounded GBIF snapshot
+        description: Collect fresh GBIF and BHL snapshots
         type: boolean
         default: false
 concurrency:
@@ -52,6 +52,9 @@ jobs:
       - name: Collect a fresh GBIF capture
         if: steps.mode.outputs.collect == 'true' 
         run: python3 scripts/collect.py
+      - name: Read the BHL public bibliography
+        if: steps.mode.outputs.collect == 'true'
+        run: python3 scripts/bhl_catalogue.py
       - name: Match current specimen names to digitized BHL pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:

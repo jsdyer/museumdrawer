@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 import shutil
@@ -15,6 +16,9 @@ class BuildTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         shutil.copytree(ROOT / "web", self.root / "web")
         shutil.copytree(ROOT / "data", self.root / "data")
+        # Exercise the full indexing path on a small fixture for each temporary build.
+        catalogue = {"date": "2026-12-01", "rows": [[3, 1820, "Flora", ["R. A."], ["Birches"]]]}
+        (self.root / "data/bhl/titles.json.gz").write_bytes(gzip.compress(json.dumps(catalogue).encode()))
         shutil.copyfile(ROOT / "tool.json", self.root / "tool.json")
         shutil.copyfile(ROOT / "README.md", self.root / "README.md")
 
@@ -34,6 +38,9 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+        manifest = json.loads((self.root / "dist/library/catalogue.json").read_text())
+        self.assertEqual(manifest["size"],1)
+        self.assertTrue((self.root / "dist/library" / manifest["version"] / "b0.json").is_file())
 
     def test_reporting_is_scoped_to_initialized_coolcode_tools(self):
         for owner, slug, enabled in [
@@ -45,6 +52,8 @@ class BuildTests(unittest.TestCase):
                 self.edit(id=slug, url=f"/{slug}/", source=f"https://github.com/{owner}/{slug}")
                 build(self.root)
                 page = (self.root / "dist/index.html").read_text()
+                library = (self.root / "dist/library/index.html").read_text()
+                self.assertEqual('/assets/tool-metrics.js' in library, enabled)
                 self.assertEqual('/assets/tool-metrics.js' in page, enabled)
                 self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
                 self.assertNotIn("{{", page)

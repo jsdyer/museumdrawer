@@ -4,6 +4,8 @@ A static, accessible cabinet of real GBIF occurrence records around Langley, Edm
 
 <!-- coolcode:guide -->
 Choose Langley, Edmonton, Winnipeg, Toronto, Montréal or Halifax, then compare historic preserved specimens (1700–1999) with modern records (2000 onward). Up to 300 records per time band are retained; these capped API-order samples are not representative surveys. Filter by taxon, source, licence or coordinate quality, inspect an attributed record card, and export the selection. The coarse map and decade chart show only the selected capture’s retained records, not every GBIF match or a population trend.
+
+Choose Nature library to search the Biodiversity Heritage Library by title, author, subject and year. Open a local specimen and follow its name to find digitized pages. A page mention alone cannot establish a local sighting.
 <!-- /coolcode:guide -->
 
 ## What is included
@@ -47,9 +49,17 @@ Every successful collection produces an immutable `data/snapshots/<UTC timestamp
 
 Refresh is scheduled monthly on the 5th at **09:43 UTC**. A manual workflow run can request refresh. Main-branch pushes also collect when the saved dataset is missing or the configured regions change. Collection and validation must succeed before current data changes are committed and a deployment proceeds; failure preserves the last successful deployment. GitHub may suspend schedules on inactive public repositories after 60 days. Older source records may disappear, be corrected or shift API position; capture differences are not ecological change.
 
+## Nature library
+
+[Search the catalogue](https://coolcode.ca/museumdrawer/library/) by combining whole words from titles, authors and subject headings. Search ignores accents and words under two characters. Blank terms browse all titles. Choose a date range to include only records with a single four-digit publication year. Select a heading for a new search or open a title to inspect its volumes and rights at BHL.
+
+- The [BHL title export](https://www.biodiversitylibrary.org/Data/RIS/bhltitle.ris.zip) supplies CC0 metadata. The monthly refresh reads the publisher's Last-Modified date and merges duplicate bibliography IDs. The offline builder indexes a compact extract in `data/bhl/titles.json.gz`. Browsers fetch relevant word and title blocks as needed.
+- [GetNameMetadata](https://www.biodiversitylibrary.org/docs/api3/GetNameMetadata.html) matches scientific names from the two most frequent species and one rotating species per city and era. GitHub Actions uses the repository secret `BHL_API_KEY` for this step alone. Existing matches are reused for 120 days. If a refresh fails the earlier links remain.
+- Reuse `web/library/names.json` by matching the exact canonical name, then BHL TitleID to bibliography ID. Page rows contain PageID, ItemID and a volume label. Up to 25 titles ranked by page count and three scans per title are linked. Name recognition may be inaccurate. Other names link directly to BHL. No page text or images are republished. See [BHL terms](https://about.biodiversitylibrary.org/terms-of-use/).
+
 ## Privacy
 
-All search, map-cell and filter changes run locally. Loading the site requests static app and data files plus CoolCode’s aggregate visit counter; filter values are never sent to GBIF. Following a source link contacts that external provider. No search terms, preferences or user inputs are stored. The browser needs no API key or secrets.
+All search, map-cell and filter changes run locally. Loading the site requests static app and data files plus CoolCode’s aggregate visit counter; filter values are never sent to GBIF. Following a source link contacts that external provider. Library searches use the URL fragment, which the browser may keep in history. The site receives numbered file requests. BHL receives a scientific name when you follow its lookup link. The browser needs no API key or secrets.
 
 ## Development and publication
 
