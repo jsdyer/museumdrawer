@@ -52,6 +52,11 @@ jobs:
       - name: Collect a fresh GBIF capture
         if: steps.mode.outputs.collect == 'true' 
         run: python3 scripts/collect.py
+      - name: Match current specimen names to digitized BHL pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          BHL_API_KEY: ${{ secrets.BHL_API_KEY }}
+        run: python3 scripts/bhl_names.py
       - name: Test the application
         run: node --test tests/*.test.mjs
       - name: Test the builder
@@ -84,15 +89,16 @@ jobs:
           path: browser-checks/
           retention-days: 7
       - name: Preserve validated captures in Git
-        if: steps.mode.outputs.collect == 'true'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
+          if test -f web/library/names.json; then git add -- web/library/names.json; fi
           if ! git diff --cached --quiet; then
-            git commit -m "Archive validated GBIF occurrence capture"
+            git commit -m "Retain verified GBIF and BHL captures"
             gh auth setup-git
             git push origin HEAD:main
           fi
