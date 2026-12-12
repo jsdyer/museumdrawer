@@ -1,0 +1,352 @@
+{
+  "key": 317052,
+  "version": "2026 Base",
+  "issued": "2026-12-04",
+  "doi": "10.48580/dgzzv",
+  "examples": [
+    {
+      "query": "Branta canadensis",
+      "url": "https://api.checklistbank.org/dataset/317052/nameusage/search?q=Branta+canadensis&content=SCIENTIFIC_NAME&type=EXACT&limit=1",
+      "hit": {
+        "usage": {
+          "id": "5WRC3",
+          "status": "accepted",
+          "name": {
+            "scientificName": "Branta canadensis",
+            "authorship": "(Linnaeus, 1758)",
+            "rank": "species"
+          },
+          "datasetKey": 317052
+        },
+        "sectorDatasetKey": 2144,
+        "vernacularNames": [
+          {
+            "name": "Bernache du Canada",
+            "language": "fra"
+          },
+          {
+            "name": "ganso-do-canadá",
+            "language": "por"
+          },
+          {
+            "name": "Ganso canadiense",
+            "language": "spa"
+          },
+          {
+            "name": "Barnacla canadiense grande",
+            "language": "spa"
+          },
+          {
+            "name": "Canada Goose",
+            "language": "eng"
+          }
+        ],
+        "classification": [
+          {
+            "name": "Eukaryota",
+            "rank": "domain"
+          },
+          {
+            "name": "Animalia",
+            "rank": "kingdom"
+          },
+          {
+            "name": "Chordata",
+            "rank": "phylum"
+          },
+          {
+            "name": "Vertebrata",
+            "rank": "subphylum"
+          },
+          {
+            "name": "Gnathostomata",
+            "rank": "infraphylum"
+          },
+          {
+            "name": "Osteichthyes",
+            "rank": "parvphylum"
+          },
+          {
+            "name": "Tetrapoda",
+            "rank": "megaclass"
+          },
+          {
+            "name": "Aves",
+            "rank": "class"
+          },
+          {
+            "name": "Anseriformes",
+            "rank": "order"
+          },
+          {
+            "name": "Anatidae",
+            "rank": "family"
+          },
+          {
+            "name": "Branta",
+            "rank": "genus"
+          },
+          {
+            "name": "Branta canadensis",
+            "rank": "species"
+          }
+        ]
+      }
+    },
+    {
+      "query": "Felis concolor",
+      "url": "https://api.checklistbank.org/dataset/317052/nameusage/search?q=Felis+concolor&content=SCIENTIFIC_NAME&type=EXACT&limit=1",
+      "hit": {
+        "usage": {
+          "id": "3DXV5",
+          "status": "synonym",
+          "name": {
+            "scientificName": "Felis concolor",
+            "authorship": "Linnaeus, 1771",
+            "rank": "species"
+          },
+          "datasetKey": 317052,
+          "accepted": {
+            "id": "4QHKG",
+            "status": "accepted",
+            "name": {
+              "scientificName": "Puma concolor",
+              "authorship": "(Linnaeus, 1771)",
+              "rank": "species"
+            }
+          }
+        },
+        "sectorDatasetKey": 2144,
+        "vernacularNames": [],
+        "classification": [
+          {
+            "name": "Eukaryota",
+            "rank": "domain"
+          },
+          {
+            "name": "Animalia",
+            "rank": "kingdom"
+          },
+          {
+            "name": "Chordata",
+            "rank": "phylum"
+          },
+          {
+            "name": "Vertebrata",
+            "rank": "subphylum"
+          },
+          {
+            "name": "Gnathostomata",
+            "rank": "infraphylum"
+          },
+          {
+            "name": "Osteichthyes",
+            "rank": "parvphylum"
+          },
+          {
+            "name": "Tetrapoda",
+            "rank": "megaclass"
+          },
+          {
+            "name": "Mammalia",
+            "rank": "class"
+          },
+          {
+            "name": "Theria",
+            "rank": "subclass"
+          },
+          {
+            "name": "Eutheria",
+            "rank": "infraclass"
+          },
+          {
+            "name": "Carnivora",
+            "rank": "order"
+          },
+          {
+            "name": "Feliformia",
+            "rank": "suborder"
+          },
+          {
+            "name": "Felidae",
+            "rank": "family"
+          },
+          {
+            "name": "Felinae",
+            "rank": "subfamily"
+          },
+          {
+            "name": "Puma",
+            "rank": "genus"
+          },
+          {
+            "name": "Puma concolor",
+            "rank": "species"
+          },
+          {
+            "name": "Felis concolor",
+            "rank": "species"
+          }
+        ]
+      }
+    },
+    {
+      "query": "Anas platyrhynchos",
+      "url": "https://api.checklistbank.org/dataset/317052/nameusage/search?q=Anas+platyrhynchos&content=SCIENTIFIC_NAME&type=EXACT&limit=1",
+      "hit": {
+        "usage": {
+          "id": "DGP6",
+          "status": "accepted",
+          "name": {
+            "scientificName": "Anas platyrhynchos",
+            "authorship": "Linnaeus, 1758",
+            "rank": "species"
+          },
+          "datasetKey": 317052
+        },
+        "sectorDatasetKey": 2144,
+        "vernacularNames": [
+          {
+            "name": "pato-real",
+            "language": "por"
+          },
+          {
+            "name": "Canard colvert",
+            "language": "fra"
+          },
+          {
+            "name": "Pato de collar",
+            "language": "spa"
+          },
+          {
+            "name": "Ánade azulón",
+            "language": "spa"
+          },
+          {
+            "name": "Mallard",
+            "language": "eng"
+          }
+        ],
+        "classification": [
+          {
+            "name": "Eukaryota",
+            "rank": "domain"
+          },
+          {
+            "name": "Animalia",
+            "rank": "kingdom"
+          },
+          {
+            "name": "Chordata",
+            "rank": "phylum"
+          },
+          {
+            "name": "Vertebrata",
+            "rank": "subphylum"
+          },
+          {
+            "name": "Gnathostomata",
+            "rank": "infraphylum"
+          },
+          {
+            "name": "Osteichthyes",
+            "rank": "parvphylum"
+          },
+          {
+            "name": "Tetrapoda",
+            "rank": "megaclass"
+          },
+          {
+            "name": "Aves",
+            "rank": "class"
+          },
+          {
+            "name": "Anseriformes",
+            "rank": "order"
+          },
+          {
+            "name": "Anatidae",
+            "rank": "family"
+          },
+          {
+            "name": "Anas",
+            "rank": "genus"
+          },
+          {
+            "name": "Anas platyrhynchos",
+            "rank": "species"
+          }
+        ]
+      }
+    },
+    {
+      "query": "Acer saccharum",
+      "url": "https://api.checklistbank.org/dataset/317052/nameusage/search?q=Acer+saccharum&content=SCIENTIFIC_NAME&type=EXACT&limit=1",
+      "hit": {
+        "usage": {
+          "id": "94JK",
+          "status": "accepted",
+          "name": {
+            "scientificName": "Acer saccharum",
+            "authorship": "Marshall",
+            "rank": "species"
+          },
+          "datasetKey": 317052
+        },
+        "sectorDatasetKey": 1141,
+        "vernacularNames": [
+          {
+            "name": "Sugar maple (EN); Zucker-Ahorn (DE)"
+          }
+        ],
+        "classification": [
+          {
+            "name": "Eukaryota",
+            "rank": "domain"
+          },
+          {
+            "name": "Plantae",
+            "rank": "kingdom"
+          },
+          {
+            "name": "Pteridobiotina",
+            "rank": "subkingdom"
+          },
+          {
+            "name": "Tracheophyta",
+            "rank": "phylum"
+          },
+          {
+            "name": "Magnoliopsida",
+            "rank": "class"
+          },
+          {
+            "name": "Sapindales",
+            "rank": "order"
+          },
+          {
+            "name": "Sapindaceae",
+            "rank": "family"
+          },
+          {
+            "name": "Hippocastanoideae",
+            "rank": "subfamily"
+          },
+          {
+            "name": "Acereae",
+            "rank": "tribe"
+          },
+          {
+            "name": "Acer",
+            "rank": "genus"
+          },
+          {
+            "name": "Acer saccharum",
+            "rank": "species"
+          }
+        ]
+      }
+    }
+  ],
+  "checked": "2026-12-12T10:52:29+00:00"
+}

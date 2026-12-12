@@ -15,3 +15,13 @@
 .drawer-tabs{max-width:1400px;margin:auto;padding:0 5%;display:flex;gap:26px;font-size:14px;font-weight:650}
 .drawer-tabs a{padding:14px 0 10px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent}
 .drawer-tabs a:hover,.drawer-tabs a[aria-current]{color:var(--ink);border-color:var(--green)}
+
+.drawer-tabs{flex-wrap:wrap;row-gap:0}
+.exact-check{margin-top:10px;cursor:pointer}
+@media(max-width:490px){
+ .drawer-tabs{gap:0 12px;font-size:12px}
+ .drawer-tabs a{white-space:nowrap}
+}
+@media(max-width:360px){
+ .drawer-tabs{gap:0 8px;font-size:11px;justify-content:space-between}
+}

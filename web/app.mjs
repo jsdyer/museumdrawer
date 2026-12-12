@@ -1,7 +1,7 @@
 import {ERA_LABELS, filterRecords, counts, decades, cells, csv, safeURL} from './model.mjs';
 const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-CA');
 const state={data:null,region:'langley',page:1,cell:'',records:[],snapshot:'current.json'};
-const filterIds=['query','era','kingdom','dataset','license','quality','minYear','maxYear','mapped'];
+const filterIds=['query','exactName','era','kingdom','dataset','license','quality','minYear','maxYear','mapped'];
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
 function link(text,url){const a=node('a',text);const safe=safeURL(url);if(safe){a.href=safe;a.target='_blank';a.rel='noopener noreferrer';}return a;}
 function option(value,text){const el=node('option',text);el.value=value;return el;}
@@ -76,7 +76,7 @@ function detail(row){
  const facts={'Record type':row.basis.replaceAll('_',' '),'Kingdom / rank':row.kingdom+' / '+row.rank,'Source dataset':ds.title,'Publisher registry ID':ds.publisher,'Institution / collection':[row.institution,row.collection].filter(Boolean).join(' / ')||'Not provided','Catalogue number':row.catalogue||'Not provided','Recorded by':row.recorded_by||'Not provided','Licence':row.license,'Coordinates':row.coordinates,'Source uncertainty':row.uncertainty_m===null?'Not reported':fmt(row.uncertainty_m)+' m; map rounding adds uncertainty','GBIF flags':row.issues.length?row.issues.join(', '):'No flags supplied','Capture date':stamp(state.data.captured_at)};
  for(const [key,value]of Object.entries(facts))list.append(node('dt',key),node('dd',value));root.append(list);
  if(ds.citation)root.append(node('p',ds.citation,'caption'));
- const links=node('div',undefined,'detail-links');links.append(link('Original GBIF record ↗',row.url),link('Source dataset & attribution ↗',ds.url));if(safeURL(row.license_url))links.append(link('Licence terms ↗',row.license_url));const literature=node('a','Find this name in the nature library →');literature.href='./library/#species='+encodeURIComponent(row.name);links.append(literature);root.append(links,node('p','Location coordinates are deliberately coarse or omitted. Source flags identify possible issues; they are not a complete quality assessment.','caption'));$('detail').showModal();
+ const links=node('div',undefined,'detail-links');links.append(link('Original GBIF record ↗',row.url),link('Source dataset & attribution ↗',ds.url));if(safeURL(row.license_url))links.append(link('Licence terms ↗',row.license_url));const literature=node('a','Find this name in the nature library →');literature.href='./library/#species='+encodeURIComponent(row.name);const names=node('a','Check the name in Catalogue of Life →');names.href='./names/#'+new URLSearchParams({q:row.name});links.append(literature,names);root.append(links,node('p','Location coordinates are deliberately coarse or omitted. Source flags identify possible issues; they are not a complete quality assessment.','caption'));$('detail').showModal();
 }
 function renderCards(records){
  const sort=$('sort').value,sorted=[...records].sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='newest'?b.year-a.year||a.name.localeCompare(b.name):a.year-b.year||a.name.localeCompare(b.name));
@@ -129,5 +129,19 @@ $('snapshot').addEventListener('change',()=>capture($('snapshot').value));$('res
 $('previous').addEventListener('click',()=>{state.page--;renderCards(state.records);$('results-count').scrollIntoView({block:'nearest'});});$('next').addEventListener('click',()=>{state.page++;renderCards(state.records);$('results-count').scrollIntoView({block:'nearest'});});
 $('clear-cell').addEventListener('click',()=>{state.cell='';state.page=1;render();});$('close-detail').addEventListener('click',()=>$('detail').close());$('detail').addEventListener('click',event=>{if(event.target===$('detail'))$('detail').close();});
 $('export').addEventListener('click',()=>{const blob=new Blob([csv(state.records,state.data.datasets)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download=`museumdrawer-${state.region}-${state.data.captured_at.slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-try{const [history,build]=await Promise.all([readJSON('history.json'),readJSON('build.json')]);$('snapshot').replaceChildren(option('current.json','Latest retained capture'),...[...history].reverse().map(h=>option(h.file,stamp(h.captured_at)+' · '+fmt(h.count)+' records')));$('build-date').textContent='Built '+stamp(build.built_at);await capture('current.json');}
+try{const [history,build]=await Promise.all([readJSON('history.json'),readJSON('build.json')]);$('snapshot').replaceChildren(option('current.json','Latest retained capture'),...[...history].reverse().map(h=>option(h.file,stamp(h.captured_at)+' · '+fmt(h.count)+' records')));$('build-date').textContent='Built '+stamp(build.built_at);const params = new URLSearchParams(location.hash.slice(1));
+ const target = history.find(item=>item.file===params.get('capture'));
+ if (target && params.get('name')) {
+  state.region=params.get('region');
+  $('snapshot').value=target.file;
+  await capture(target.file);
+  if (state.data) {
+   $('query').value=params.get('name').slice(0,200);
+   $('exactName').checked=true;
+   if ([...$('kingdom').options].some(o=>o.value===params.get('kingdom'))) $('kingdom').value=params.get('kingdom');
+   render();
+   $('query').scrollIntoView({block:'center'});
+  }
+ } else await capture('current.json');
+}
 catch(error){$('load-status').textContent='The collection could not be opened. '+error.message+' Please reload to retry.';}

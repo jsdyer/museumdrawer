@@ -7,7 +7,7 @@ export function filterRecords(records, f={}) {
     && (f.quality!=='clean'||!r.spatial_issue)
     && (f.quality!=='precise'||(!r.spatial_issue&&r.uncertainty_m!==null&&r.uncertainty_m<=1000))
     && (!f.mapped||r.point) && (!f.cell||r.point?.join(',')===f.cell)
-    && (!query||[r.name,r.institution,r.collection,r.catalogue,r.recorded_by].some(v=>String(v||'').toLocaleLowerCase().includes(query))));
+    && (!query||(f.exactName ? r.name.toLocaleLowerCase()===query : [r.name,r.institution,r.collection,r.catalogue,r.recorded_by].some(v=>String(v||'').toLocaleLowerCase().includes(query)))));
 }
 export function counts(records,key) {
  const map=new Map();for(const r of records){const value=typeof key==='function'?key(r):r[key];map.set(value,(map.get(value)||0)+1);}return [...map].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0])));

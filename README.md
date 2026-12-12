@@ -6,6 +6,8 @@ A static, accessible cabinet of real GBIF occurrence records around Langley, Edm
 Choose Langley, Edmonton, Winnipeg, Toronto, Montréal or Halifax, then compare historic preserved specimens (1700–1999) with modern records (2000 onward). Up to 300 records per time band are retained; these capped API-order samples are not representative surveys. Filter by taxon, source, licence or coordinate quality, inspect an attributed record card, and export the selection. The coarse map and decade chart show only the selected capture’s retained records, not every GBIF match or a population trend.
 
 Choose Nature library to search the Biodiversity Heritage Library by title, author, subject and year. Open a local specimen and follow its name to find digitized pages. A page mention alone cannot establish a local sighting.
+
+Choose Species names and try Felis concolor to see its link to Puma concolor. Open Branta canadensis to find the English and French names, then choose a city to inspect GBIF records with the same scientific name and kingdom. Search live sends your query to Catalogue of Life through ChecklistBank. A matching name alone cannot confirm a specimen’s identification.
 <!-- /coolcode:guide -->
 
 ## What is included
@@ -57,9 +59,19 @@ Refresh is scheduled monthly on the 5th at **09:43 UTC**. A manual workflow run 
 - [GetNameMetadata](https://www.biodiversitylibrary.org/docs/api3/GetNameMetadata.html) matches scientific names from the two most frequent species and one rotating species per city and era. GitHub Actions uses the repository secret `BHL_API_KEY` for this step alone. Existing matches are reused for 120 days. If a refresh fails the earlier links remain.
 - Reuse `web/library/names.json` by matching the exact canonical name, then BHL TitleID to bibliography ID. Page rows contain PageID, ItemID and a volume label. Up to 25 titles ranked by page count and three scans per title are linked. Name recognition may be inaccurate. Other names link directly to BHL. No page text or images are republished. See [BHL terms](https://about.biodiversitylibrary.org/terms-of-use/).
 
+## Species names
+
+[Species names](https://coolcode.ca/museumdrawer/names/) opens a small dated selection from Bánki et al., Catalogue of Life, Catalogue of Life Foundation and contributing checklists. Its [2026 Base release](https://doi.org/10.48580/dgzzv) was issued on 4 December 2026. The application displays selected fields, adapts the layout and abbreviates the classification. See [source citations](https://www.catalogueoflife.org/howto/cite) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Follow the release and source links for version-specific citations. The public site may display a different edition.
+
+- An exact scientific search can match an earlier combination or a synonym. The target is the supplied usage.accepted record. The classification, authorship and authority belong to that particular record and release. Common names are neither unique nor available for every record.
+- [ChecklistBank](https://www.catalogueoflife.org/tools/api) accepts a public GET to https://api.checklistbank.org/dataset/3LR/nameusage/search with q, content, type, limit and offset. Scientific searches use SCIENTIFIC_NAME with EXACT or STANDARD. Common name searches use VERNACULAR_NAME with STANDARD. Standard search can match individual words. Later pages use the returned usage.datasetKey to stay within the same release. Open a record by that dataset key and usage.id. The source dataset link uses sectorDatasetKey.
+- The offline build derives names/local.json from the same validated current GBIF records as the drawer. Count records by exact scientific name, kingdom and region. City links open the corresponding retained capture with the name and kingdom filters applied. The name check does not resolve homonyms, dates of determination or differences between the catalogues. The local records and BHL links retain their own dates, credits and licences.
+- Edit web/names/config.json to change the example list, pageSize (1–25) or timeoutMs (1,000–60,000). Each example must have one exact scientific match in the Base release. Run `python3 scripts/collect_names.py` to replace web/names/opening.json only after validating every configured example. Review the saved entries, run the normal tests and build, then commit to main for the existing Pages deployment. The example refresh is manual. The monthly GBIF and BHL schedule is unchanged.
+- The Species names lookup and example refresh require no account, application registration or API key. Live results remain in tab memory for up to ten minutes and twenty pages. Requests run one at a time. HTTP 429 pauses new requests for one minute. An unsuccessful search preserves earlier results.
+
 ## Privacy
 
-All search, map-cell and filter changes run locally. Loading the site requests static app and data files plus CoolCode’s aggregate visit counter; filter values are never sent to GBIF. Following a source link contacts that external provider. Library searches use the URL fragment, which the browser may keep in history. The site receives numbered file requests. BHL receives a scientific name when you follow its lookup link. The browser needs no API key or secrets.
+Local specimen and book searches, map cells and filters run locally. On Species names, Search live and result paging send the name, match type and pagination details to ChecklistBank. Opening a prepared search makes no external name request. Loading the site requests static app and data files plus CoolCode’s aggregate visit counter; filter values are never sent to GBIF. Following a source link contacts that external provider. Library and species name searches use the URL fragment, which the browser may keep in history. The site receives numbered file requests. BHL receives a scientific name when you follow its lookup link. The browser needs no API key or secrets.
 
 ## Development and publication
 

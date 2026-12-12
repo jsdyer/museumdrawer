@@ -40,6 +40,22 @@ def metadata(root=ROOT):
     return tool
 
 
+def names_index(root, stage):
+    """Support a local, dated lookup without loading all individual GBIF records."""
+    from collections import Counter
+    from archive import digest, encoded
+    raw = (root / "data/current.json").read_bytes()
+    capture = json.loads(raw)
+    sha = digest(encoded(capture))
+    archive = next(h["file"] for h in json.loads((root / "data/history.json").read_text())
+                   if h["sha256"] == sha)
+    counts = Counter((r["name"], r["kingdom"], r["region"]) for r in capture["records"])
+    result = {"archive": archive, "date": capture["captured_at"],
+              "cities": {k: v["name"].split(",")[0] for k, v in capture["regions"].items()},
+              "rows": [[*fields, n] for fields, n in sorted(counts.items())]}
+    (stage / "names/local.json").write_bytes(encoded(result))
+
+
 def build(root=ROOT):
     tool = metadata(root)
     output = root / "dist"
@@ -77,13 +93,15 @@ def build(root=ROOT):
         (stage / ".nojekyll").touch()
         from archive import assemble
         assemble(root, stage)
+        for subpage in stage.glob("*/index.html"):
+            content = subpage.read_text(encoding="utf-8")
+            for placeholder, markup in reporting.items():
+                content = content.replace(placeholder, markup if on_coolcode else "")
+            subpage.write_text(content, encoding="utf-8")
+        if (stage / "names/index.html").exists():
+            names_index(root, stage)
         if (stage/'library/index.html').exists():
             import bhl_catalogue
-            library = stage / 'library/index.html'
-            content = library.read_text(encoding='utf-8')
-            for placeholder, markup in reporting.items():
-                content = content.replace(placeholder, markup if on_coolcode else '')
-            library.write_text(content, encoding='utf-8')
             bhl_catalogue.assemble(root, stage)
         if output.exists():
             shutil.rmtree(output)

@@ -1,0 +1,5 @@
+{
+  "examples": ["Branta canadensis", "Felis concolor", "Anas platyrhynchos", "Acer saccharum"],
+  "pageSize": 8,
+  "timeoutMs": 18000
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193e37">
+  <title>Species names and synonyms in Catalogue of Life · Museum Drawer · CoolCode</title>
+  <meta name="description" content="Check an old scientific name against Catalogue of Life, find common names and follow exact name matches to dated Canadian specimen records.">
+  <link rel="canonical" href="https://coolcode.ca/museumdrawer/names/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./names.css">
+  {{VISIT_COUNTER}}
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body data-tool="museumdrawer">
+  <a class="skip" href="#query">Skip to search</a>
+  <header class="topbar"><a class="brand" href="https://coolcode.ca/">COOLCODE <span>/ FIELD COLLECTIONS</span></a><nav><a href="https://coolcode.ca/fossilneighbours/">Fossil Neighbours ↗</a><a href="#methods">About the records</a></nav></header>
+  <nav class="drawer-tabs" aria-label="Museum Drawer"><a href="../">Local specimens</a><a href="../library/">Nature library</a><a href="./" aria-current="page">Species names</a></nav>
+  <main>
+    <p class="eyebrow"><a href="../">MUSEUM DRAWER</a> &nbsp; / &nbsp; CATALOGUE OF LIFE</p>
+    <h1>Species names</h1>
+    <p class="intro">Which name does the catalogue use today? Trace a synonym or find the family behind a familiar name.</p>
+    <noscript>Enable JavaScript to search or <a href="https://www.catalogueoflife.org/data/search">browse Catalogue of Life</a>.</noscript>
+    <section class="lookup" aria-label="Search names">
+      <form id="lookup">
+        <label>Name<input type="search" id="query" minlength="2" maxlength="100" required placeholder="Try Branta canadensis" aria-describedby="privacy"></label>
+        <label>Match<select id="mode">
+          <option value="exact">Exact scientific name</option>
+          <option value="related">Scientific keywords</option>
+          <option value="common">Common name</option>
+        </select></label>
+        <button id="search" disabled>Search live</button>
+        <small id="privacy">Free, no account or ads. Live searches send the name, match type and page to ChecklistBank. Examples stay in this browser.</small>
+      </form>
+      <div id="examples" hidden><strong>Saved examples</strong></div>
+    </section>
+    <p id="message" role="status">Opening the examples…</p>
+    <section aria-labelledby="count" id="matches" hidden>
+      <h2 id="count" tabindex="-1"></h2>
+      <p id="source"></p>
+      <div id="results"></div>
+      <nav class="pagination" aria-label="Search pages" hidden><button id="prev" class="secondary">← Previous</button><span id="range"></span><button id="next" class="secondary">Next →</button></nav>
+    </section>
+    <section id="methods">
+      <h2>Reading the names</h2>
+      <p>For a full name, try <i>Felis concolor</i>. Catalogue of Life treats this as a synonym of <i>Puma concolor</i>. An author and date help distinguish names with the same spelling. Try common name search for “Canada goose” or “Bernache du Canada”. Keyword and common name searches can also match individual words.</p>
+      <p>Classification follows the named release. Names and expert opinions can change. A local link matches the same scientific name and kingdom in one limited GBIF sample. These links alone cannot confirm an identification or tell you where a species lives today. Open the record cards for original sources, dates and licences.</p>
+      <p>Names and selected ranks adapted from Bánki and colleagues, <a href="https://www.catalogueoflife.org/howto/cite">Catalogue of Life and its contributors</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). <a href="https://www.catalogueoflife.org/tools/api">API documentation</a>. The catalogue website may show a different edition from the Base release used here.</p>
+      <p>Links can put names in your browser history. Opening a prepared search does not send it to ChecklistBank. Choosing a source link visits the provider.</p>
+    </section>
+  </main>
+  <footer><a href="https://coolcode.ca/">← CoolCode</a><span>By Jeffrey Dyer</span><a href="https://github.com/jsdyer/museumdrawer">Source code</a>{{ISSUE_LINK}}</footer>
+</body>
+</html>

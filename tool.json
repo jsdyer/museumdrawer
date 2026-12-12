@@ -1,12 +1,12 @@
 {
   "id": "museumdrawer",
   "title": "Museum Drawer",
-  "description": "Open a local cabinet of historic specimens and modern biodiversity records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax. Search natural history books by author, subject or year.",
+  "description": "Explore historic specimens and modern records near six Canadian cities. Check species names, trace synonyms and search natural history books.",
   "category": "places",
   "tags": [
     "biodiversity",
     "GBIF", "BHL", "natural history books",
-    "museum",
+    "museum", "Catalogue of Life", "ChecklistBank", "species names", "synonyms",
     "Langley",
     "Edmonton", "Alberta", "Winnipeg", "Manitoba", "Toronto", "Ontario", "Montréal", "Québec",
     "Halifax"
@@ -17,8 +17,8 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "Dated GBIF samples compare historic preserved specimens with modern biodiversity records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax. The Biodiversity Heritage Library catalogue links scientific names to digitized pages.",
+    "mode": "mixed",
+    "detail": "Monthly GBIF samples and Biodiversity Heritage Library records link specimens to digitized pages. Search Catalogue of Life live through ChecklistBank.",
     "cadence": "Monthly"
   }
 }

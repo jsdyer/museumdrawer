@@ -73,6 +73,50 @@ def main():
     page.locator('#detail a[href*="library"]').click()
     page.locator('#species').wait_for(state='visible')
     assert page.locator('#name').input_value()
+    import json
+    from urllib.parse import parse_qs, urlparse
+    saved=json.loads((ROOT/'web/names/opening.json').read_text())
+    requests=[]
+    def names_response(route):
+     requests.append(route.request.url)
+     params=parse_qs(urlparse(route.request.url).query)
+     if params['q'][0]=='server failure':
+      return route.fulfill(status=503,headers={'Access-Control-Allow-Origin':'*'})
+     hit=saved['examples'][0]['hit']
+     size=int(params['limit'][0])
+     offset=int(params['offset'][0])
+     route.fulfill(json={'total':size+1,'offset':offset,'limit':size,'result':[hit]*(1 if offset else size)},
+                   headers={'Access-Control-Allow-Origin':'*'})
+    page.route('https://api.checklistbank.org/**',names_response)
+    page.locator('.drawer-tabs a[href="../names/"]').click()
+    page.locator('#results article').first.wait_for()
+    assert len(requests)==0
+    for width in [1280,320,390]:
+     page.set_viewport_size({'width':width,'height':860})
+     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+     page.screenshot(path=str(screenshots/f'names-{width}.png'),full_page=True)
+    if page.locator('#results aside a').count():
+     expected=page.locator('#results aside a strong').first.inner_text().split()[0]
+     page.locator('#results aside a').first.click()
+     page.locator('#cards button').first.wait_for()
+     assert page.locator('#stat-records').inner_text()==expected
+     assert page.locator('#exactName').is_checked()
+     page.locator('#cards button').first.click()
+     page.locator('#detail a[href*="names/"]').click()
+     page.locator('#results article').first.wait_for()
+    assert len(requests)==0
+    page.locator('#query').fill('Canada goose')
+    page.locator('#mode').select_option('common')
+    page.locator('#search').click()
+    page.locator('#next').wait_for()
+    assert 'content=VERNACULAR_NAME' in requests[-1]
+    page.locator('#next').click()
+    page.wait_for_function("document.querySelector('#next').disabled && !document.querySelector('#prev').disabled")
+    assert f"/dataset/{saved['key']}/" in requests[-1]
+    page.locator('#query').fill('server failure')
+    page.locator('#search').click()
+    page.wait_for_function("document.querySelector('#message').textContent.includes('Previous results')")
+    assert page.locator('#results article').count()==1
     assert not errors,errors;browser.close()
   finally:server.shutdown()
  print('Browser checks passed: subpath, real data, filters, detail, CSV, map, history and mobile')
