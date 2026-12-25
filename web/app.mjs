@@ -1,3 +1,4 @@
+import {readSnapshot} from './compact.mjs';
 import {ERA_LABELS, filterRecords, counts, decades, cells, csv, safeURL} from './model.mjs';
 const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-CA');
 const state={data:null,region:'langley',page:1,cell:'',records:[],snapshot:'current.json'};
@@ -7,7 +8,7 @@ function link(text,url){const a=node('a',text);const safe=safeURL(url);if(safe){
 function option(value,text){const el=node('option',text);el.value=value;return el;}
 function stamp(value){return new Date(value).toLocaleString('en-CA',{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'})+' UTC';}
 function sourceName(id){return state.data.datasets[id]?.title||id;}
-async function readJSON(file){const response=await fetch('./data/'+file);if(!response.ok)throw new Error('Capture could not be loaded ('+response.status+').');return response.json();}
+function readJSON(file){return readSnapshot('./data/'+file);}
 function form(){const values={region:state.region,cell:state.cell};for(const id of filterIds)values[id]=$(id).type==='checkbox'?$(id).checked:$(id).value;return values;}
 function updateOptions(){
  const kingdom=$('kingdom').value,dataset=$('dataset').value;

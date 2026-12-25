@@ -100,3 +100,14 @@ GitHub Actions schedules refreshes through [pages.yml](.github/workflows/pages.y
 
 The [CoolCode VPS watchdog](https://github.com/jsdyer/jsdyer.github.io/tree/main/services/refresh-watchdog) checks the central registry every five minutes. With GitHub App access, it can request an overdue run through GitHub Actions after a grace period. A dispatch alone does not confirm publication. Compare the [run history](https://github.com/jsdyer/museumdrawer/actions) with the [published freshness data](https://coolcode.ca/museumdrawer/data/index.json).
 <!-- /schedule-reliability -->
+
+## Browser downloads
+
+The latest and dated specimen files retain their original public JSON URLs. The builder
+also packs repeated fields by column for browsers with gzip stream support. Identical
+captures share one file. Selecting an earlier capture loads only the selected data.
+The library still uses a separate search index and small blocks of titles.
+
+Run `node tests/check-downloads.mjs` after `python3 scripts/build.py` to compare every
+decoded field and test fallback to the original JSON. Pages runs this before publication.
+The build warns when a compact specimen file exceeds 400,000 bytes.

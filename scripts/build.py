@@ -93,6 +93,8 @@ def build(root=ROOT):
         (stage / ".nojekyll").touch()
         from archive import assemble
         assemble(root, stage)
+        from browser_copy import publish
+        publish(stage)
         for subpage in stage.glob("*/index.html"):
             content = subpage.read_text(encoding="utf-8")
             for placeholder, markup in reporting.items():
